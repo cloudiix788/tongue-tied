@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="2050: A Day with Jack — an immersive journey into the future of Mother Tongue Language for Singapore's youth." />
+  <title>Tongue Tied · A Day with Jack (2050)</title>
+
+  <!-- Fonts: editorial display + clean UI + Chinese & Tamil scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ JOURNEY MAP (sticky top) ============ -->
+  <header class="journey" id="journey" aria-label="Journey through Jack's day" hidden>
+    <div class="journey__inner">
+      <button class="journey__home" id="journeyHome" aria-label="Back to start">2050<span>·</span>Jack</button>
+
+      <div class="journey__arc" aria-hidden="true">
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none" class="journey__arcsvg">
+          <path id="sunPath" d="M4,54 Q150,-18 296,54" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+        </svg>
+        <span class="journey__sun" id="journeySun"></span>
+      </div>
+
+      <div class="journey__meta">
+        <span class="journey__time" id="journeyTime">7:00</span>
+        <span class="journey__title" id="journeyTitle">Breakfast at Home</span>
+      </div>
+
+      <nav class="journey__dots" id="journeyDots" aria-label="Jump to a scene"></nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ INTRO / LANGUAGE CHOOSER ============ -->
+    <section class="intro" id="intro">
+      <div class="intro__sky" aria-hidden="true">
+        <span class="intro__sun"></span>
+        <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+        <span class="star s4"></span><span class="star s5"></span>
+      </div>
+
+      <div class="intro__content">
+        <p class="intro__eyebrow">Tongue Tied · Singapore 2050</p>
+        <h1 class="intro__title">A Day with <em>Jack</em></h1>
+        <p class="intro__lede">
+          Step into the year 2050 and follow one student through an ordinary day —
+          a day where every young Singaporean grows up fluent, proud, and at home
+          in their <strong>mother tongue</strong>.
+        </p>
+
+        <div class="chooser" id="chooser">
+          <p class="chooser__prompt">First, choose the language you'll live this day in.</p>
+          <div class="chooser__grid" role="group" aria-label="Choose a mother tongue">
+            <button class="lang-card" data-pick="zh">
+              <span class="lang-card__native">华文</span>
+              <span class="lang-card__roman">Chinese</span>
+            </button>
+            <button class="lang-card" data-pick="ms">
+              <span class="lang-card__native">Bahasa Melayu</span>
+              <span class="lang-card__roman">Malay</span>
+            </button>
+            <button class="lang-card" data-pick="ta">
+              <span class="lang-card__native">தமிழ்</span>
+              <span class="lang-card__roman">Tamil</span>
+            </button>
+          </div>
+          <p class="chooser__note">English captions stay with you the whole way.</p>
+        </div>
+
+        <button class="begin" id="beginBtn" hidden>
+          Begin Jack's day
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="intro__scrollhint" id="scrollHint" hidden>scroll to walk with Jack</div>
+    </section>
+
+
+    <!-- ============ SCENE 1 · BREAKFAST ============ -->
+    <section class="scene" id="scene-1" data-scene="1" data-time="dawn" aria-label="Scene 1: Breakfast at home">
+      <div class="scene__bg scene1-bg" aria-hidden="true">
+        <span class="window-light"></span>
+      </div>
+
+      <div class="scene__layout">
+        <figure class="art art--breakfast" aria-hidden="true">
+          <!-- Kitchen table illustration with steam -->
+          <svg viewBox="0 0 420 320" class="art__svg" role="img">
+            <!-- table -->
+            <rect x="40" y="225" width="340" height="60" rx="14" fill="var(--wood)"/>
+            <rect x="40" y="225" width="340" height="14" rx="7" fill="var(--wood-2)"/>
+            <!-- plates -->
+            <ellipse cx="150" cy="240" rx="40" ry="11" fill="#fff" opacity=".92"/>
+            <ellipse cx="270" cy="240" rx="40" ry="11" fill="#fff" opacity=".92"/>
+            <!-- cup with steam -->
+            <rect x="195" y="214" width="32" height="26" rx="6" fill="#fff"/>
+            <path d="M227 220 q12 0 12 9 t-12 9" fill="none" stroke="#fff" stroke-width="3"/>
+            <g class="steam">
+              <path d="M205 210 q-6 -8 0 -16 q6 -8 0 -16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+              <path d="M215 208 q-6 -8 0 -16 q6 -8 0 -16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+            </g>
+            <!-- Mum (left) -->
+            <g class="person person--mum">
+              <circle cx="110" cy="150" r="26" fill="var(--skin-2)"/>
+              <path d="M84 150 a26 26 0 0 1 52 0 q0 -30 -26 -30 q-26 0 -26 30" fill="var(--hair-2)"/>
+              <path d="M70 285 q0 -78 40 -78 q40 0 40 78 z" fill="var(--c-rose)"/>
+            </g>
+            <!-- Jack (centre, child) -->
+            <g class="person person--jack">
+              <circle cx="210" cy="158" r="23" fill="var(--skin)"/>
+              <path d="M187 158 a23 23 0 0 1 46 0 q0 -27 -23 -27 q-23 0 -23 27" fill="var(--hair)"/>
+              <path d="M176 285 q0 -64 34 -64 q34 0 34 64 z" fill="var(--c-teal)"/>
+            </g>
+            <!-- Dad (right) -->
+            <g class="person person--dad">
+              <circle cx="310" cy="150" r="26" fill="var(--skin)"/>
+              <path d="M284 150 a26 26 0 0 1 52 0 q0 -30 -26 -30 q-26 0 -26 30" fill="var(--hair-2)"/>
+              <path d="M270 285 q0 -78 40 -78 q40 0 40 78 z" fill="var(--c-amber)"/>
+            </g>
+          </svg>
+          <figcaption class="art__cap">Breakfast, before the day begins.</figcaption>
+        </figure>
+
+        <div class="scene__text">
+          <span class="scene__index">Scene 01 · 7:00am</span>
+          <h2 class="scene__heading">A morning that sounds like home</h2>
+          <p class="scene__intro">
+            Jack and his parents trade easy chatter over breakfast — switching
+            between English and their mother tongue without a second thought.
+          </p>
+          <div class="dialogue" id="breakfastDialogue"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SCENE 2 · ASSEMBLY & THE PLEDGE ============ -->
+    <section class="scene scene--pledge" id="scene-2" data-scene="2" data-time="morning" aria-label="Scene 2: Morning assembly and the Pledge">
+      <div class="scene__bg scene2-bg" aria-hidden="true"><span class="scene2-sun"></span></div>
+
+      <div class="scene__layout scene__layout--stack">
+        <div class="scene__text scene__text--center">
+          <span class="scene__index">Scene 02 · 7:45am</span>
+          <h2 class="scene__heading">One pledge, every tongue</h2>
+          <p class="scene__intro">At morning assembly, the whole school stands and recites the National Pledge as one people — today, you hear it in your mother tongue, with the line that has always carried this dream: <em>regardless of race, language or religion</em>.</p>
+        </div>
+
+        <figure class="pledge" aria-label="The Singapore National Pledge">
+          <div class="pledge__flag" aria-hidden="true"></div>
+          <p class="pledge__name mt" id="pledgeName"></p>
+          <p class="pledge__sub">The Singapore National Pledge</p>
+          <blockquote class="pledge__text mt" id="pledgeText"></blockquote>
+          <div class="pledge__en" id="pledgeEn"></div>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ============ SCENE 3 · CLASSROOM REFLECTION ============ -->
+    <section class="scene" id="scene-3" data-scene="3" data-time="mid-morning" aria-label="Scene 3: Classroom reflection">
+      <div class="scene__bg scene3-bg" aria-hidden="true"></div>
+
+      <div class="scene__layout">
+        <div class="scene__text">
+          <span class="scene__index">Scene 03 · 10:30am</span>
+          <h2 class="scene__heading">What the workshop taught us</h2>
+          <p class="scene__intro">Back in class, Ms Tan leads a reflection on the students' project — a multilingual workshop they ran for residents at a nearby elderly home. <em>Tap each memory</em> to hear what stayed with them.</p>
+          <p class="scene__hint" aria-hidden="true">↓ tap a card</p>
+        </div>
+
+        <div class="artifacts" id="artifacts">
+          <button class="artifact" type="button">
+            <span class="artifact__face">
+              <span class="artifact__emoji">📱</span>
+              <span class="artifact__title">Madam Lim's new phone</span>
+              <span class="artifact__more">tap to open</span>
+            </span>
+            <span class="artifact__reveal">
+              <span class="artifact__quote mt" data-i18n="art_a_mt"></span>
+              <span class="artifact__quote-en">“Thank you — now I know how to use it!”</span>
+              <span class="artifact__reflect">Jack learnt that patience, in a shared language, is its own fluency.</span>
+            </span>
+          </button>
+
+          <button class="artifact" type="button">
+            <span class="artifact__face">
+              <span class="artifact__emoji">🎵</span>
+              <span class="artifact__title">Songs from before</span>
+              <span class="artifact__more">tap to open</span>
+            </span>
+            <span class="artifact__reveal">
+              <span class="artifact__quote mt" data-i18n="art_b_mt"></span>
+              <span class="artifact__quote-en">“I sang this song all the time as a child.”</span>
+              <span class="artifact__reflect">A melody none of them knew, that everyone in the room suddenly did.</span>
+            </span>
+          </button>
+
+          <button class="artifact" type="button">
+            <span class="artifact__face">
+              <span class="artifact__emoji">🍲</span>
+              <span class="artifact__title">A recipe retold</span>
+              <span class="artifact__more">tap to open</span>
+            </span>
+            <span class="artifact__reveal">
+              <span class="artifact__quote mt" data-i18n="art_c_mt"></span>
+              <span class="artifact__quote-en">“This is my mother's recipe.”</span>
+              <span class="artifact__reflect">Some things only carry across when they're said in the first language.</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SCENE 4 · RESULTS / REPORT CARD ============ -->
+    <section class="scene scene--results" id="scene-4" data-scene="4" data-time="late-morning" aria-label="Scene 4: Results day">
+      <div class="scene__bg scene4-bg" aria-hidden="true"></div>
+
+      <div class="scene__layout scene__layout--results">
+        <figure class="art art--results" aria-hidden="true">
+          <!-- Jack from behind, holding up his report tablet to read it -->
+          <svg viewBox="0 0 300 340" class="art__svg">
+            <ellipse cx="150" cy="326" rx="86" ry="15" fill="rgba(0,0,0,.12)"/>
+            <!-- body from back -->
+            <path d="M90 340 q3 -150 60 -150 q57 0 60 150 z" fill="var(--c-teal)"/>
+            <!-- collar -->
+            <path d="M122 206 q28 20 56 0 l-6 15 q-22 13 -44 0 z" fill="#fff" opacity=".85"/>
+            <!-- head from back -->
+            <circle cx="150" cy="160" r="38" fill="var(--skin)"/>
+            <path d="M112 160 a38 38 0 0 1 76 0 q0 -44 -38 -44 q-38 0 -38 44" fill="var(--hair)"/>
+            <!-- arms raised to hold the tablet up -->
+            <path d="M112 250 q-30 -70 18 -116" fill="none" stroke="var(--c-teal)" stroke-width="20" stroke-linecap="round"/>
+            <path d="M188 250 q30 -70 -18 -116" fill="none" stroke="var(--c-teal)" stroke-width="20" stroke-linecap="round"/>
+            <!-- hands -->
+            <circle cx="126" cy="132" r="10" fill="var(--skin)"/>
+            <circle cx="174" cy="132" r="10" fill="var(--skin)"/>
+            <!-- report tablet held up high (back view) -->
+            <g transform="rotate(-3 150 84)">
+              <rect x="112" y="30" width="76" height="104" rx="11" fill="#26323f"/>
+              <rect x="119" y="37" width="62" height="90" rx="6" fill="#34465a"/>
+              <circle cx="150" cy="82" r="19" fill="none" stroke="#46566a" stroke-width="6"/>
+              <circle class="tablet-ring" cx="150" cy="82" r="19" fill="none" stroke="var(--c-gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="90 30"/>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="report" id="report">
+          <div class="report__head">
+            <div>
+              <p class="report__kicker" data-i18n="report_kicker"></p>
+              <p class="report__cap">Mother Tongue Proficiency Report · 2050</p>
+            </div>
+            <span class="report__stamp" data-i18n="report_stamp">优秀</span>
+          </div>
+
+          <p class="report__note">
+            No scores. No single grade. In 2050 each living skill is mapped to a
+            <strong>proficiency level</strong> — how you <strong>read</strong>,
+            <strong>write</strong> and <strong>speak</strong>.
+          </p>
+
+          <div class="rings" id="rings">
+            <div class="ring" data-level="3" data-max="4" data-band="Advanced">
+              <svg viewBox="0 0 120 120" class="ring__svg" aria-hidden="true"></svg>
+              <span class="ring__center"></span>
+              <span class="ring__label" data-i18n="skill_read"></span>
+              <span class="ring__cap">Reading</span>
+            </div>
+
+            <div class="ring" data-level="2" data-max="4" data-band="Proficient">
+              <svg viewBox="0 0 120 120" class="ring__svg" aria-hidden="true"></svg>
+              <span class="ring__center"></span>
+              <span class="ring__label" data-i18n="skill_write"></span>
+              <span class="ring__cap">Writing</span>
+            </div>
+
+            <div class="ring" data-level="4" data-max="4" data-band="Mastery">
+              <svg viewBox="0 0 120 120" class="ring__svg" aria-hidden="true"></svg>
+              <span class="ring__center"></span>
+              <span class="ring__label" data-i18n="skill_speak"></span>
+              <span class="ring__cap">Speaking</span>
+            </div>
+          </div>
+
+          <ol class="report__scale" aria-label="Proficiency levels, low to high">
+            <li>Developing</li><li>Proficient</li><li>Advanced</li><li>Mastery</li>
+          </ol>
+
+          <blockquote class="report__teacher">
+            <span class="report__teacher-mt" data-i18n="teacher_mt"></span>
+            <span class="report__teacher-en">“Jack leads with his voice — confident and expressive, especially when speaking. A joy to watch him guide the elderly-home workshop.” — Ms Tan</span>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SCENE 5 · LUNCH ============ -->
+    <section class="scene" id="scene-5" data-scene="5" data-time="noon" aria-label="Scene 5: Lunch with a friend">
+      <div class="scene__bg scene5-bg" aria-hidden="true"></div>
+
+      <div class="scene__layout">
+        <figure class="art art--show" aria-hidden="true">
+          <div class="showcard">
+            <div class="showcard__poster"><span>▶</span></div>
+            <div class="showcard__meta">
+              <span class="showcard__badge" data-i18n="show_badge"></span>
+              <span class="showcard__title mt" data-i18n="show_title"></span>
+              <span class="showcard__title-en">“The Way Home” · Episode 12</span>
+              <span class="showcard__tag">▲ 4.2M views today · streaming nationwide</span>
+            </div>
+          </div>
+        </figure>
+
+        <div class="scene__text">
+          <span class="scene__index">Scene 05 · 12:30pm</span>
+          <h2 class="scene__heading">Lunch, in our own words</h2>
+          <p class="scene__intro">Over lunch, Jack and his friend talk about last night's episode of their favourite drama. The show is entirely in their mother tongue — and so are their discussions about it.</p>
+          <div class="dialogue" id="lunchDialogue"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SCENE 6 · LANGUAGE HUB / LIBRARY (audience choice) ============ -->
+    <section class="scene" id="scene-6" data-scene="6" data-time="afternoon" aria-label="Scene 6: Language Learning Hub">
+      <div class="scene__bg scene6-bg" aria-hidden="true"></div>
+
+      <div class="scene__layout scene__layout--stack">
+        <div class="scene__text scene__text--center">
+          <span class="scene__index">Scene 06 · 3:30pm</span>
+          <h2 class="scene__heading">An afternoon at the Language Hub</h2>
+          <p class="scene__intro">Before his Cultural Ambassador meeting, Jack stops by the Language Learning Hub and settles into the library. <strong>You choose</strong> — which book does he lose himself in?</p>
+        </div>
+
+        <div class="books" id="books">
+          <button class="book" type="button" data-book="0" style="--bk:var(--c-rose)">
+            <span class="book__cover">
+              <span class="book__title mt" data-i18n="book0_title"></span>
+            </span>
+            <span class="book__en">Village Tales</span>
+          </button>
+          <button class="book" type="button" data-book="1" style="--bk:var(--c-teal)">
+            <span class="book__cover">
+              <span class="book__title mt" data-i18n="book1_title"></span>
+            </span>
+            <span class="book__en">The Astronaut's Diary</span>
+          </button>
+          <button class="book" type="button" data-book="2" style="--bk:var(--c-amber)">
+            <span class="book__cover">
+              <span class="book__title mt" data-i18n="book2_title"></span>
+            </span>
+            <span class="book__en">Grandmother's Songs</span>
+          </button>
+        </div>
+
+        <p class="book-result" id="bookResult" hidden></p>
+      </div>
+    </section>
+
+
+    <!-- ============ SCENE 7 · CULTURAL AMBASSADOR MEETING ============ -->
+    <section class="scene" id="scene-7" data-scene="7" data-time="evening" aria-label="Scene 7: Youth Cultural Ambassador meeting">
+      <div class="scene__bg scene7-bg" aria-hidden="true"></div>
+
+      <div class="scene__layout">
+        <div class="scene__text">
+          <span class="scene__index scene__index--light">Scene 07 · 5:00pm</span>
+          <h2 class="scene__heading scene__heading--light">Preparing to represent us</h2>
+          <p class="scene__intro scene__intro--light">At the Youth Cultural Ambassador Programme, Jack's team maps out what Singapore's delegation will bring to the upcoming regional youth conference. <em>Tap an item</em> on the prep board — one of them is theirs to lead.</p>
+        </div>
+
+        <figure class="agenda" aria-label="Singapore delegation prep board">
+          <div class="agenda__head">
+            <div>
+              <p class="agenda__title">Regional Youth Conference · 2050</p>
+              <p class="agenda__sub">Singapore Delegation — prep board</p>
+            </div>
+            <span class="agenda__count">in 12 days</span>
+          </div>
+
+          <ul class="agenda__list">
+            <li class="agenda-item">
+              <button class="agenda-item__face" type="button">
+                <span class="agenda-item__name">Opening · a welcome in four tongues</span>
+                <span class="agenda-item__status is-ready">Ready</span>
+              </button>
+              <div class="agenda-item__body">Delegates greet the floor in English, Malay, Mandarin and Tamil — one nation, many voices.</div>
+            </li>
+
+            <li class="agenda-item agenda-item--feature is-open">
+              <button class="agenda-item__face" type="button">
+                <span class="agenda-item__name"><span class="agenda-item__star">★</span> Showcase · Mother Tongue, every day</span>
+                <span class="agenda-item__status is-lead">We lead</span>
+              </button>
+              <div class="agenda-item__body">Jack's cohort presents how young Singaporeans now live in their mother tongue — at home, in class, online and on stage. This is the delegation's headline deliverable.</div>
+            </li>
+
+            <li class="agenda-item">
+              <button class="agenda-item__face" type="button">
+                <span class="agenda-item__name">Language lab · teens &amp; elders</span>
+                <span class="agenda-item__status is-ready">Confirmed</span>
+              </button>
+              <div class="agenda-item__body">A live intergenerational exchange, built on the elderly-home workshop from earlier this year.</div>
+            </li>
+
+            <li class="agenda-item">
+              <button class="agenda-item__face" type="button">
+                <span class="agenda-item__name">Panel · keeping every tongue alive with tech</span>
+                <span class="agenda-item__status is-draft">Drafting</span>
+              </button>
+              <div class="agenda-item__body">Translation tools, dubbing and AI — used to carry languages forward, never to replace them.</div>
+            </li>
+
+            <li class="agenda-item">
+              <button class="agenda-item__face" type="button">
+                <span class="agenda-item__name">Closing · songs &amp; stories night</span>
+                <span class="agenda-item__status is-ready">Ready</span>
+              </button>
+              <div class="agenda-item__body">Folk tales and music from across the region, shared between the youth delegations.</div>
+            </li>
+          </ul>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ============ SCENE 8 · CALLING GRANDPA (emotional payoff) ============ -->
+    <section class="scene scene--night" id="scene-8" data-scene="8" data-time="night" aria-label="Scene 8: Calling Grandpa">
+      <div class="scene__bg scene8-bg" aria-hidden="true"><span class="moon"></span></div>
+
+      <div class="scene__layout scene__layout--stack">
+        <div class="scene__text scene__text--center">
+          <span class="scene__index scene__index--light">Scene 08 · 8:30pm</span>
+          <h2 class="scene__heading scene__heading--light">Goodnight, in the language of home</h2>
+          <p class="scene__intro scene__intro--light">Before bed, Jack video-calls his grandfather to share his day.</p>
+        </div>
+
+        <div class="call" id="call">
+          <div class="call__bar"><span class="call__rec"></span> Calling Grandpa · <span id="callTimer">04:12</span></div>
+          <div class="call__screen">
+            <div class="call__grandpa" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <circle cx="60" cy="60" r="58" fill="#2a3550"/>
+                <circle cx="60" cy="52" r="26" fill="var(--skin-2)"/>
+                <path d="M34 52 a26 26 0 0 1 52 0 q0 -22 -26 -22 q-26 0 -26 22" fill="#d8d8dd"/>
+                <path d="M40 50 q20 -10 40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+                <rect x="44" y="48" width="14" height="9" rx="4" fill="none" stroke="#3a4a6a" stroke-width="2"/>
+                <rect x="62" y="48" width="14" height="9" rx="4" fill="none" stroke="#3a4a6a" stroke-width="2"/>
+                <line x1="58" y1="52" x2="62" y2="52" stroke="#3a4a6a" stroke-width="2"/>
+                <path d="M30 120 q0 -34 30 -34 q30 0 30 34 z" fill="#9aa6c4"/>
+              </svg>
+            </div>
+            <div class="call__caption" id="callCaption">
+              <span class="call__mt mt" id="callMt"></span>
+              <span class="call__en" id="callEn"></span>
+            </div>
+            <div class="call__self" aria-hidden="true">Jack</div>
+          </div>
+        </div>
+
+        <div class="finale" id="finale" hidden>
+          <p class="finale__line">2050 isn't a fantasy. It's a future we can choose — starting now.</p>
+          <p class="finale__prompt">What's one word in your mother tongue you never want to lose?</p>
+          <form class="finale__form" id="finaleForm">
+            <input class="finale__input" id="finaleInput" type="text" maxlength="40" placeholder="type a word…" aria-label="A word in your mother tongue" autocomplete="off" />
+            <button class="finale__btn" type="submit">Keep it</button>
+          </form>
+          <p class="finale__thanks" id="finaleThanks" hidden></p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ OUTRO ============ -->
+    <section class="outro" id="outro">
+      <div class="outro__content">
+        <p class="outro__eyebrow">Tongue Tied · 2050</p>
+        <h2 class="outro__title">The future speaks in many tongues.</h2>
+        <p class="outro__lede">A day in the life of Jack — our envisioned 2050, where every young Singaporean is fluent, proud, and at home in their mother tongue.</p>
+        <button class="begin begin--ghost" id="restartBtn">Replay from the top</button>
+        <p class="outro__credit">Created for Singapore Futures Youth Competition 2026.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PERSISTENT LANGUAGE TOGGLE ============ -->
+  <div class="lang-toggle" id="langToggle" hidden>
+    <span class="lang-toggle__label">Mother tongue</span>
+    <div class="lang-toggle__opts">
+      <button data-pick="zh">华文</button>
+      <button data-pick="ms">Melayu</button>
+      <button data-pick="ta">தமிழ்</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
